@@ -1,0 +1,13 @@
+# 本地私人记录和配置
+/private/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# 系统文件与本地工程
+.DS_Store
+Thumbs.db
+*.spp
+*.blend1
