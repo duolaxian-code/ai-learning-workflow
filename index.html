@@ -1,30 +1,122 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>我的 AI 学习工作流</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; max-width: 720px; margin: 48px auto; padding: 0 20px; line-height: 1.7; color: #1f2328; background: #f8fafc; }
-    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 24px; margin-bottom: 18px; }
-    h1 { font-size: 1.75rem; margin-bottom: 8px; }
-    h2 { font-size: 1.15rem; margin-top: 0; color: #0f172a; }
-    .tag { display: inline-block; background: #e0f2fe; color: #0369a1; padding: 2px 10px; border-radius: 999px; font-size: 0.85rem; margin-right: 6px; }
-  </style>
-</head>
-<body>
-  <h1>我的 AI 学习工作流</h1>
-  <p><span class="tag">每晚 40 分钟</span><span class="tag">B 站学习</span><span class="tag">Substance Painter</span></p>
-  <div class="card">
-    <h2>核心原则：用 AI 搭脚手架，不让 AI 替我思考</h2>
-    <p>先用生活比喻理解概念，再带着问题看视频；脱离视频盲操，卡壳时用「目标 + 已做动作 + 现象 + 限制」向 AI 提问。</p>
-  </div>
-  <div class="card">
-    <h2>已掌握概念卡片</h2>
-    <ul>
-      <li><strong>烘焙（Bake）</strong>：给模型做 3D 全身扫描体检，算出凸起棱角与凹陷缝隙的地形数据。</li>
-      <li><strong>黑遮罩（Black Mask）</strong>：喷漆前贴的美纹纸，先全遮住再用白色画笔擦出需要上色的区域。</li>
-    </ul>
-  </div>
-</body>
-</html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>材质练习室 · duolaxian-code</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:24px}
+body{margin:0;background:#101114;color:#f4f3ef;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main,header,footer{width:min(1120px,91%);margin:auto}
+header,nav,.row,footer{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header,footer{padding:24px 0;border-bottom:1px solid #303138;font-size:14px}
+header b:before{content:"◈";color:#ffab74;font-size:23px;vertical-align:middle;margin-right:9px}
+a{color:inherit;text-decoration:none}a:hover,summary:hover{color:#ffb386}
+.hero,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.hero{padding:54px 0 32px;align-items:center;gap:36px}
+small,.tag{color:#ffb386;font:600 13px/1.6 ui-monospace,monospace;letter-spacing:1px}
+h1{font-size:clamp(36px,4.3vw,58px);line-height:1.2;margin:14px 0;letter-spacing:-.04em}
+h2{font-size:26px;margin:0}h3{margin:8px 0;font-size:20px}
+p,nav,footer,li{color:#bec0ca}p{margin:8px 0 20px}
+button,.btn,input{font:inherit;color:inherit;border:1px solid #41434c;background:#202126;border-radius:9px;padding:9px 16px;cursor:pointer;font-size:14px}
+.btn{display:inline-block;background:#ffb386;color:#231911;font-weight:700;border:none}
+.btn:hover{background:#ffd1ad;color:#171717}
+article,.panel{background:#191a1f;border:1px solid #323339;border-radius:16px;padding:24px}
+.lab{text-align:center;background:radial-gradient(ellipse at 50% 90%,#52362655,transparent 62%),linear-gradient(#ffffff07 1px,transparent 1px),linear-gradient(90deg,#ffffff07 1px,transparent 1px),#1b1c21;background-size:auto,32px 32px,32px 32px,auto}
+.ball{width:min(188px,56%);aspect-ratio:1;border-radius:50%;margin:8px auto 28px;overflow:hidden;position:relative;background:radial-gradient(circle at 32% 24%,#ffedde,#edac75 16%,#ad5936 43%,#442119 74%,#da8052 95%);box-shadow:0 28px 18px -20px #050408}
+.ball:before{content:"";position:absolute;inset:-4%;border-radius:50%;background:radial-gradient(ellipse at 68% 76%,#30130a99,transparent 36%),linear-gradient(154deg,#74341c 12%,#ffe3c2 25%,#fff6de 29%,#e79b68 30%,#77351d 46%,#280f08 48%,#180c08 54%,#a95328 57%,#ffb176 82%);filter:blur(var(--blur,7px));opacity:var(--shine,.85)}
+.ball:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 4px 2px 7px #fff0cb99,inset -10px -12px 18px #12080399,inset -4px -4px 6px #ffa969}
+input[type=range]{width:100%;padding:0;accent-color:#ffad76}
+section{margin-bottom:48px}section>.row{margin-bottom:16px}
+progress{width:100%;height:12px;accent-color:#ffb386}
+summary{cursor:pointer}details{margin-top:12px}li.done{color:#97dbc6}
+input[type=search]{width:min(100%,320px);cursor:text}
+button:hover,button[aria-pressed=true]{background:#ffb38620;color:#ffc299;border-color:#ffb386}
+#filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.grid article{display:flex;flex-direction:column;align-items:start}
+article a,article button{margin-top:auto}article a,.panel a{color:#ffb386}
+.cover{height:142px;border-radius:10px;width:100%;margin-bottom:18px;overflow:hidden;position:relative;background:linear-gradient(135deg,#392116,#b0633f 35%,#241812 35%,#120e0c 37%,#efaa78 37%,#75422e 60%,#231916 60%,#140d0a 62%,#9e6040 62%,#342017)}
+.sky{background:radial-gradient(circle at 70% 43%,#fff6db 0 18px,transparent 19px),linear-gradient(#293257,#ad869c 62%,#ffc7a1)}
+.sky:after{content:"";position:absolute;inset:0;background:#24273d;clip-path:polygon(0 46%,15% 72%,28% 54%,56% 90%,85% 53%,100% 66%,100% 100%,0 100%)}
+footer{border-top:1px solid #303138;border-bottom:0}
+@media(max-width:720px){.hero,.grid{grid-template-columns:1fr}.hero{padding:32px 0;gap:24px}article,.panel{padding:18px}nav{gap:15px}.ball{width:145px}header{gap:8px}}
+</style>
+<header><b>duolaxian-code</b><nav><a href="#progress">进度</a><a href="#notes">知识库</a><a href="#work">作品</a><a href="#ai">提示词</a><a href="https://github.com/duolaxian-code">GitHub ↗</a></nav></header>
+<main>
+<div class="hero"><div><small>SUBSTANCE 3D PAINTER　/　40 MIN</small>
+<h1>我的材质练习室</h1>
+<p>今天给机器人护甲做两组对照。先固定光线和视角，只改变粗糙度，观察反射边缘，再回到 Painter 里验证。</p>
+<a class="btn" href="https://github.com/duolaxian-code/ai-learning-workflow/blob/main/projects/robot/README.md">打开护甲实验 →</a></div>
+<div class="panel lab"><div class="ball" aria-hidden="true"></div>
+<label class="row" for="rough">铜球示意 · 粗糙度 <output id="value">0.30</output></label>
+<input type="range" id="rough" min="0" max="1" step="0.01" value="0.3">
+<div class="row"><small>清晰反射</small><small>模糊反射</small></div></div></div>
+<section id="progress" class="panel"><div class="row"><h2>学习进度</h2><b id="count"></b></div>
+<progress aria-label="学习完成度"></progress><details><summary id="next">查看任务</summary><ul id="tasks"></ul><a href="https://github.com/duolaxian-code/ai-learning-workflow/blob/main/references/learning_progress.md">在 GitHub 更新清单 ↗</a>　<a href="https://github.com/duolaxian-code/ai-learning-workflow/blob/main/daily/README.md">每日记录 ↗</a></details></section>
+<section id="notes"><div class="row"><h2>知识卡片</h2><input type="search" placeholder="搜索概念，如 Roughness" aria-label="搜索知识卡片"></div><div id="filters"></div><div class="grid" id="cards" aria-live="polite"></div></section>
+<section id="work"><div class="row"><h2>作品与练习</h2><small>概念示意图</small></div>
+<div class="grid"><article><div class="cover"></div><small>材质练习 · 进行中</small><h3>机器人护甲</h3><p>比较哑光涂层和裸露金属，练习用遮罩控制磨损范围。</p><a href="https://github.com/duolaxian-code/ai-learning-workflow/blob/main/projects/robot/README.md">查看实验参数 →</a></article>
+<article><div class="cover sky"></div><small>动态壁纸 · 计划中</small><h3>暮色山谷</h3><p>练习固定镜头的循环画面，检查首尾衔接和背景漂移。</p><a href="https://github.com/duolaxian-code/ai-learning-workflow/blob/main/projects/wallpaper/README.md">查看练习计划 →</a></article></div></section>
+<section id="ai"><div class="row"><h2>AI 提示词</h2><small>复制后替换【】中的内容</small></div><div class="grid" id="prompts"></div></section>
+</main><footer><a href="https://github.com/duolaxian-code/ai-learning-workflow">学习仓库 ↗</a><a href="https://github.com/duolaxian-code/ai-learning-workflow/blob/main/templates/review.md">今日复盘 ↗</a></footer>
+<script>
+const $=s=>document.querySelector(s)
+$('#rough').oninput=e=>{
+ const v=Number(e.target.value)
+ $('#value').textContent=v.toFixed(2)
+ $('.ball').style.setProperty('--blur',v*24+'px')
+ $('.ball').style.setProperty('--shine',1-v*.6)
+}
+function progress(md){
+ const lines=Array.from(md.matchAll(/^- \[([xX ])\] (.+)$/gm),m=>({done:m[1]!==' ',name:m[2].replace(/\[([^\]]+)\]\([^)]+\)/g,'$1')}))
+ if(!lines.length)return
+ const n=lines.filter(t=>t.done).length
+ $('progress').max=lines.length
+ $('progress').value=n
+ $('#count').textContent=n+' / '+lines.length+' · '+Math.round(n/lines.length*100)+'%'
+ $('#next').textContent=n===lines.length?'全部完成 · 查看清单':'下一步 · '+lines.find(t=>!t.done).name
+ $('#tasks').replaceChildren(...lines.map(t=>{
+ const li=document.createElement('li')
+ li.textContent=(t.done?'✓ ':'○ ')+t.name
+ if(t.done)li.className='done'
+ return li
+ }))
+}
+progress("# 学习进度\n\n初始状态依据已有学习档案。完成练习后手动勾选，并把记录链接放在对应条目下。\n\n- [x] 理解烘焙的基本用途\n- [x] 理解黑遮罩的基本用途\n- [ ] 独立完成粗糙度对照\n- [ ] 独立完成金属度对照\n- [ ] 用自己的话解释两组结果\n- [ ] 完成机器人护甲材质并附上[项目总结](../templates/project.md)\n\n[开始练习](../projects/robot/README.md) · [添加每日记录](../daily/README.md)\n")
+if(location.protocol.startsWith('http'))fetch('./references/learning_progress.md').then(r=>r.ok?r.text():'').then(progress).catch(()=>{})
+const cards=[
+['材质','粗糙度 Roughness','想象磨砂玻璃。粗糙度越高，反射的轮廓通常越模糊。试着把上面的滑块从 0.15 拖到 0.80。'],
+['材质','金属度 Metallic','普通油漆覆盖的护甲表面按非金属处理，掉漆后露出的金属单独设置。'],
+['材质','烘焙 Bake','把模型的几何信息记录到贴图里。观察曲率贴图，找出护甲的凸起边缘。'],
+['材质','黑遮罩 Black Mask','先把图层效果全部藏起来，再用白色画笔让需要的区域显现。'],
+['建模','导出检查 Blender','在副本上检查比例、法线和 UV。导出后重新导入，对照部件数量和朝向。'],
+['学习方法','向 AI 提问','写清目标、步骤、实际现象和限制。一次只改一个变量，再比较结果。']]
+let active='全部'
+function show(){
+ const q=$('input[type=search]').value.trim().toLowerCase()
+ const rows=cards.filter(c=>(active==='全部'||c[0]===active)&&c.join(' ').toLowerCase().includes(q))
+ $('#cards').innerHTML=rows.map(([cat,name,body])=>'<article><small>'+cat+'</small><h3>'+name+'</h3><p>'+body+'</p></article>').join('')||'<p>没有匹配的卡片，请换个关键词或分类。</p>'
+ for(const b of $('#filters').children)b.setAttribute('aria-pressed',b.textContent===active)
+}
+for(const cat of new Set(['全部',...cards.map(c=>c[0])])){
+ const b=document.createElement('button')
+ b.textContent=cat
+ b.onclick=()=>{active=cat;show()}
+ $('#filters').append(b)
+}
+$('input[type=search]').oninput=show
+show()
+const prompts=[["理解概念","我正在学【概念】，目前理解是【我的解释】。请用一个生活类比指出我可能误解的地方，再问我一个能验证理解的问题，等我回答。"],["诊断问题","目标是【目标】。我在【软件和版本】执行了【步骤】，预期【结果】，实际看到【现象】。限制是【条件】。请先给一个可逆的检查步骤，说明应该观察什么，等我反馈。"],["图片构思","为【主题】设计一张【画幅】的原创壁纸。主体位于【位置】，为桌面图标保留【区域】。用【光线】表现【材质】。请给出两种构图并说明视觉焦点。"],["视频构思","基于【场景】规划【秒数】秒的循环动画。固定机位，让【主体】按一个完整周期运动。说明首尾姿态、速度和光照如何衔接，并列出回放检查项。"]]
+for(const [title,body] of prompts){
+ const el=document.createElement('article')
+ el.innerHTML='<h3></h3><p></p><button aria-live="polite">复制提示词</button>'
+ el.querySelector('h3').textContent=title
+ const p=el.querySelector('p'),b=el.querySelector('button')
+ p.textContent=body
+ b.onclick=async()=>{
+ try{await navigator.clipboard.writeText(body);b.textContent='已复制 ✓'}
+ catch{const r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.textContent='已选中，请手动复制'}
+ setTimeout(()=>b.textContent='复制提示词',2500)
+ }
+ $('#prompts').append(el)
+}
+</script></html>
