@@ -2,6 +2,8 @@
 
 用 AI 帮我拆解问题，再关掉教程，独立完成一次操作。这里记录我用 Substance 3D Painter 制作机器人材质的过程。
 
+[**进入材质练习室 ↗**](https://duolaxian-code.github.io/ai-learning-workflow/) · 调节铜球粗糙度、查看进度、搜索知识卡片和复制提示词。
+
 **当前练习** · [在同一块护甲上比较粗糙度](projects/robot/README.md)　｜　[知识卡片](knowledge/Substance-Painter/materials.md)　｜　[记录进度](references/learning_progress.md)
 
 ## 今晚的 40 分钟
